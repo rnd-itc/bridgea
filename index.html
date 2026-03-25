@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>جسر الأجيال | ITC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-y:scroll;overflow-x:hidden;scroll-behavior:smooth;width:100%}
+body{font-family:'Cairo',sans-serif;direction:rtl;background:#F2EDE8;color:#2E2A25;overflow-x:hidden;min-height:100vh}
+:root{
+  --oak:#6B5B4A;--oak-s:#8B7B68;--oak-p:#C8B8A4;--oak-bg:rgba(107,91,74,.05);
+  --wine:#7A3B50;--wine-s:#A05868;--wine-p:#D8A0B0;--wine-bg:rgba(122,59,80,.05);
+  --olive:#5A7848;--olive-s:#78A060;--olive-p:#B8D8A8;--olive-bg:rgba(90,120,72,.05);
+  --sky:#3A6888;--sky-s:#5890B0;--sky-bg:rgba(58,104,136,.05);
+  --gold:#8A7030;--gold-s:#A89048;--gold-bg:rgba(138,112,48,.05);
+  --cream:#FFFCF8;--stone:#7A7068;--text:#2E2A25;
+}
+.app{max-width:600px;margin:0 auto;padding-bottom:24px;width:100%}
+.hero{padding:28px 16px 14px;text-align:center}
+.hero-emoji{font-size:52px;display:inline-block}
+.hero h1{font-family:'Cairo',sans-serif;font-size:32px;font-weight:900;color:var(--oak);margin:8px 0 6px;line-height:1.4}
+.hero h1 span{color:var(--wine)}
+.hero p{color:var(--stone);font-size:18px;line-height:1.85}
+.nav-bar{display:flex;gap:8px;padding:8px 16px;justify-content:center;flex-wrap:wrap}
+.pill{border-radius:22px;padding:10px 18px;font-size:16px;font-weight:600;font-family:'Cairo',sans-serif;cursor:pointer;outline:none;border:1px solid;background:var(--cream);transition:all .2s}
+.pill:active{transform:scale(.95)}
+.pill-a{border-color:rgba(107,91,74,.2);color:var(--oak)}
+.pill-b{border-color:rgba(90,120,72,.2);color:var(--olive)}
+.intro{margin:0 16px 14px;padding:20px 16px;background:var(--cream);border-radius:20px;box-shadow:0 2px 16px rgba(107,91,74,.04);border:1px solid rgba(107,91,74,.06)}
+.intro h2{font-family:'Cairo',sans-serif;font-size:22px;font-weight:700;color:var(--oak);margin-bottom:10px;text-align:center}
+.intro p{font-size:18px;line-height:2.1;color:var(--text);margin-bottom:10px}
+.intro-hl{padding:14px;background:var(--gold-bg);border-radius:14px;border-right:4px solid var(--gold);font-size:18px;line-height:2;color:var(--oak)}
+.age-row{display:flex;gap:6px;padding:0 16px;margin-bottom:12px;justify-content:center;flex-wrap:wrap}
+.age-btn{padding:12px 14px;border-radius:16px;font-size:15px;font-weight:600;font-family:'Cairo',sans-serif;cursor:pointer;border:2px solid var(--oak-p);background:var(--cream);color:var(--oak);transition:all .2s;outline:none;text-align:center;flex:1;min-width:0}
+.age-btn:active{transform:scale(.96)}
+.age-btn.on{background:var(--oak);color:#fff;border-color:var(--oak)}
+.age-btn .age-emoji{font-size:22px;display:block;margin-bottom:4px}
+.q-section{margin:0 16px 14px}
+.q-section-title{font-family:'Cairo',sans-serif;font-size:21px;font-weight:700;color:var(--wine);text-align:center;margin-bottom:12px}
+.q-card{background:var(--cream);border-radius:20px;border:1px solid rgba(107,91,74,.06);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.03);margin-bottom:12px;cursor:pointer;transition:all .25s;-webkit-tap-highlight-color:transparent}
+.q-card:active{transform:scale(.99)}
+.q-head{display:flex;align-items:center;gap:12px;padding:18px 16px}
+.q-icon{font-size:30px;flex-shrink:0}
+.q-info{flex:1;min-width:0}
+.q-question{font-family:'Cairo',sans-serif;font-size:20px;font-weight:700;color:var(--wine);line-height:1.5}
+.q-sub{font-size:15px;color:var(--stone);margin-top:2px}
+.q-arrow{font-size:17px;color:var(--oak);flex-shrink:0;transition:transform .3s}
+.q-card.open .q-arrow{transform:rotate(90deg)}
+.q-body{display:none;padding:0 16px 18px}
+.q-card.open .q-body{display:block}
+.script-box{padding:16px;border-radius:16px;margin-bottom:12px}
+.script-box h4{font-size:19px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.script-box p,.script-box li{font-size:17px;line-height:2.05;color:var(--text)}
+.script-box ul{list-style:none;padding:0}
+.script-box li{padding:4px 0;display:flex;gap:8px;align-items:flex-start}
+.script-box li:not(:last-child){border-bottom:1px solid rgba(0,0,0,.04)}
+.li-i{flex-shrink:0;margin-top:5px}
+.box-say{background:var(--olive-bg);border:1px solid rgba(90,120,72,.1)}
+.box-say h4{color:var(--olive)}
+.box-dont{background:var(--wine-bg);border:1px solid rgba(122,59,80,.1)}
+.box-dont h4{color:var(--wine)}
+.box-tip{background:var(--sky-bg);border:1px solid rgba(58,104,136,.1)}
+.box-tip h4{color:var(--sky)}
+.speech{position:relative;padding:16px 18px;margin:10px 0;background:var(--olive-bg);border-radius:16px;border:1.5px solid rgba(90,120,72,.12);font-size:19px;font-family:'Cairo',sans-serif;line-height:2;color:var(--olive)}
+.speech::before{content:'💬';position:absolute;top:-12px;right:16px;font-size:20px}
+.idk{margin:0 16px 14px;padding:20px 16px;background:var(--cream);border-radius:20px;box-shadow:0 2px 16px rgba(138,112,48,.04);border:1px solid rgba(138,112,48,.08)}
+.idk h2{font-family:'Cairo',sans-serif;font-size:22px;font-weight:700;color:var(--gold);text-align:center;margin-bottom:6px}
+.idk-sub{font-size:17px;color:var(--stone);text-align:center;margin-bottom:14px;line-height:1.75}
+.idk-card{padding:16px;background:var(--gold-bg);border-radius:14px;border:1px solid rgba(138,112,48,.08);margin-bottom:10px}
+.idk-card h4{font-size:18px;color:var(--gold);margin-bottom:6px;font-weight:700}
+.idk-card p{font-size:17px;line-height:2.05;color:var(--text)}
+.idk-speech{padding:14px 16px;margin:8px 0;background:rgba(138,112,48,.06);border-radius:12px;font-family:'Cairo',sans-serif;font-size:18px;line-height:2;color:var(--gold);border-right:3px solid var(--gold-s)}
+.tips{margin:0 16px 14px;padding:20px 16px;background:var(--cream);border-radius:20px;box-shadow:0 2px 12px rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.04)}
+.tips h2{font-family:'Cairo',sans-serif;font-size:22px;font-weight:700;color:var(--oak);text-align:center;margin-bottom:14px}
+.tip-row{display:flex;gap:10px;flex-wrap:wrap}
+.tip-col{flex:1;min-width:240px}
+.tip-item{padding:10px 12px;margin-bottom:8px;border-radius:12px;font-size:16px;line-height:1.85;display:flex;gap:10px;align-items:flex-start}
+.tip-do{background:var(--olive-bg);color:var(--text)}
+.tip-no{background:var(--wine-bg);color:var(--text)}
+.tip-icon{flex-shrink:0;font-size:17px;margin-top:3px}
+.footer{padding:18px 16px 28px;text-align:center;margin-top:8px}
+.footer p{color:var(--stone);font-size:14px;line-height:1.85;opacity:.5}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--oak);color:#fff;padding:12px 24px;border-radius:14px;font-size:17px;z-index:2000;transition:transform .35s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 4px 14px rgba(107,91,74,.2);font-family:'Cairo',sans-serif;direction:rtl}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+<header class="hero">
+  <div class="hero-emoji">🌉</div>
+  <h1>جسر <span>الأجيال</span></h1>
+  <p>كيف نتحدث مع الحفيد عن الصعب — نصوص حسب العمر</p>
+</header>
+<div class="nav-bar">
+  <button class="pill pill-a" onclick="shareApp()">📲 مشاركة</button>
+  <button class="pill pill-b" onclick="saveToPhone()">💾 حفظ</button>
+</div>
+<div class="intro">
+  <h2>💛 قبل كل شيء</h2>
+  <p>حين يطرح الحفيد سؤالاً صعباً — فهذا يعني أنه يثق بكم. ليس يبحث عن إجابة مثالية. يبحث عن <strong>مرساة</strong>.</p>
+  <p>لا تحتاجون معرفة كل شيء. تحتاجون فقط أن <strong>تكونوا هناك</strong>.</p>
+  <div class="intro-hl">🌳 القاعدة الأولى: لا تتركوا خوفكم يُجيب. خذوا نَفَساً، ثم تكلموا. الحفيد يشعر بنبرة صوتكم — لا بالكلمات فقط.</div>
+</div>
+<div class="age-row" id="ageRow">
+  <button class="age-btn on" onclick="setAge('toddler',this)"><span class="age-emoji">👶</span>٣-٥</button>
+  <button class="age-btn" onclick="setAge('child',this)"><span class="age-emoji">🧒</span>٦-٩</button>
+  <button class="age-btn" onclick="setAge('tween',this)"><span class="age-emoji">🧑</span>١٠-١٣</button>
+  <button class="age-btn" onclick="setAge('teen',this)"><span class="age-emoji">🧑‍🦱</span>١٤-١٨</button>
+</div>
+<div class="q-section" id="qSection"></div>
+<div class="idk">
+  <h2>🤷 كيف نقول "لا أعرف"</h2>
+  <div class="idk-sub">ونبقى مرساة في الوقت نفسه</div>
+  <div id="idkArea"></div>
+</div>
+<div class="tips">
+  <h2>📌 قواعد ذهبية للمحادثة</h2>
+  <div class="tip-row" id="tipsArea"></div>
+</div>
+<footer class="footer"><p>أداة داعمة — لا تُغني عن الاستشارة المتخصصة<br>الائتلاف الإسرائيلي للصدمات النفسية (ITC)</p></footer>
+</div>
+
+<script>
+var age='toddler';
+var QS={
+  toddler:[
+    {icon:'😨',q:'جد/تي، أنا خائف/ة',sub:'الأكثر شيوعاً في هذا العمر',
+     say:['أنا هنا معك. هيا نجلس معاً.','أنا أيضاً أشعر هكذا أحياناً. هذا طبيعي.','هيا نتعانق بقوة. هكذا.','تشعر/ين بيديّ؟ أنا هنا.'],
+     dont:['لا تقل/ي "لا شيء يخيف" — هناك ما يخيف من وجهة نظرهم','لا تقل/ي "أنت كبير/ة، لا تبكِ"','لا تخفوا مشاعركم كلياً'],
+     tip:'في هذه السن، الملامسة الجسدية والصوت الهادئ أهم من الكلمات. عناق، يد في يد، تدليك — هذه هي "الإجابات" الحقيقية.',
+     anchor:'حتى حين لا أعرف ما سيكون — أعرف أنني هنا معك، ولن أذهب إلى أي مكان.'},
+    {icon:'💥',q:'ما هذا الصوت؟ / لماذا بوووم؟',sub:'صفارات الإنذار، انفجارات',
+     say:['هذا صوت قوي، أليس كذلك؟ هيا نُغطي أذنينا معاً.','هذا صوت يخبرنا بالدخول لمكان آمن. وفعلنا ذلك!','الصوت يمر وينتهي. نحن في الداخل، في مكان آمن.'],
+     dont:['لا تشرحوا ما هي الصواريخ — أكبر من أن يتحملوه','لا تقولوا "هذا لا شيء" — يسمعون أنه ليس كذلك','لا تقولوا "كفى بكاء" — البكاء استجابة صحية'],
+     tip:'في هذه السن، أعطوا اسماً للصوت ("صوت قوي") دون تسمية الحرب. الحفيد يحتاج أن تسمعوا ما يسمعه.',
+     anchor:'الصوت في الخارج. نحن في الداخل. معاً.'},
+    {icon:'😢',q:'أريد أمي/أبي!',sub:'حين لا يكون الحفيد مع والديه',
+     say:['أمك/أبوك يحبانك كثيراً جداً. سيأتيان.','في الأثناء، أنا هنا — ونحن معاً.','هيا نرسم صورة لأمك، لحين وصولها!','ماذا ستريد أن تحكي لأمك حين تأتي؟'],
+     dont:['لا تقولوا "ستأتي أمك بعد خمس دقائق" إن كنتم لا تعرفون','لا تقولوا "لا تقلق، أمك بخير" إن لم تكونوا متأكدين','لا تستهينوا بالشوق — إنه حقيقي وقوي'],
+     tip:'الحفيد لا يحتاج "متى" — يحتاج أن يرى أحداً يرى ألمه. "أرى أنك تشتاق" — هذا يكفي.',
+     anchor:'لست أمه/أباه، لكنني جد/جدة يحبه/تحبه — وأنا هنا حتى تأتي أمه.'},
+    {icon:'🛌',q:'لا أريد النوم / أنا خائف/ة',sub:'قلق النوم',
+     say:['هيا ننام معاً. سأبقى حتى تنام/ي.','نحسب النجوم معاً؟ واحدة... اثنتان...','الغطاء يعانقك، وأنا بجانبك.','سأترك الضوء مضاءً. أنا هنا تماماً.'],
+     dont:['لا تُجبروا على النوم — سيزيد القلق','لا تقولوا "لا وحوش" — قولوا "أنا أحرسك"','لا تتركوا الغرفة إن طلب الحفيد البقاء'],
+     tip:'روتين مريح: قصة قصيرة، أغنية، تدليك على الظهر. حتى لو أخذ وقتاً — وجودكم هو الغطاء الحقيقي.',
+     anchor:'أنا هنا. أنا أحرس. يمكنك أن تُغمض عينيك.'}
+  ],
+  child:[
+    {icon:'😰',q:'جد/تي، هل سنموت؟',sub:'السؤال الأكثر إخافةً — والأهم',
+     say:['هناك أشخاص كثيرون يعملون بجد لحمايتنا.','نحن نفعل كل ما يجب لنكون بأمان.','أفهم أن هذا مخيف. أنا أيضاً أفكر في هذا أحياناً.','ما يمكننا فعله — نفعله. ونحن معاً.'],
+     dont:['لا تقولوا "لا!" بشكل قاطع — سيشعرون أنكم تكذبون','لا تقولوا "كلنا سنموت يوماً ما" — أكبر منهم','لا تقولوا "لا تفكر في هذا" — هم يفكرون بالفعل'],
+     tip:'الحفيد لا يسأل "متى نموت" — يسأل "هل أنا بأمان؟". أجيبوا على السؤال الحقيقي: "نفعل كل شيء لنكون بأمان."',
+     anchor:'لا أستطيع ضمان أن كل شيء سيكون بخير. وأستطيع ضمان أنني هنا، وسأفعل كل شيء لأحميك.'},
+    {icon:'❓',q:'لماذا يحدث هذا؟ لماذا هم أشرار؟',sub:'محاولة فهم العالم',
+     say:['أحياناً يفعل الناس أشياء سيئة. ليس بسببنا.','هناك أشياء يصعب فهمها حتى على الكبار.','المهم الآن — أننا معاً ونحمي بعضنا.','هناك أشخاص طيبون كثيرون في العالم — أكثر بكثير من السيئين.'],
+     dont:['لا تشرحوا السياسة — يحتاجون أماناً لا معرفة','لا تتحدثوا عن "الأعداء" — يُكبّر الخوف','لا تقولوا "هكذا هو الأمر" — يبدو بلا أمل'],
+     tip:'في هذه السن، "لماذا" هي في الحقيقة "ساعدني أشعر أن العالم منطقي". أعطوا نظاماً: "هناك من عمله التعامل مع هذا. وهناك أمثالنا — عملنا حماية بعضنا."',
+     anchor:'لا أعرف لماذا. لكن أعرف أننا معاً، وأن هناك أشخاصاً طيبين كثيرين.'},
+    {icon:'⏰',q:'كم من الوقت بعد؟ متى ينتهي؟',sub:'غياب السيطرة والانتظار',
+     say:['لا أعرف بالضبط. لكن الآن — نحن بخير.','هيا نفكر ماذا سنفعل معاً الآن — لعبة؟ رسم؟','كل يوم يمر — نكون أقرب للنهاية.','الآن — هيا نكون هنا والآن. معاً.'],
+     dont:['لا تقولوا "بعد أسبوع" إن كنتم لا تعرفون','لا تقولوا "قريباً" مراراً — سيتوقفون عن التصديق','لا تتجاهلوا السؤال — إنه مهم'],
+     tip:'الحفيد يبحث عن إحساس بالسيطرة. أعطوه "سيطرة صغيرة": "أنت قرر ماذا نلعب الآن" أو "ماذا نأكل؟". شيء يمكنه اتخاذ قراره.',
+     anchor:'لا أعرف متى. لكن أعرف أنه الآن — نحن معاً. والآن هذا يكفي.'},
+    {icon:'🏥',q:'ماذا حدث للجندي/الجار/أحدهم؟',sub:'حين يسمعون عن جرحى أو وفاة',
+     say:['هناك من أُصيب. هناك أطباء وأشخاص طيبون يعتنون بهم.','هذا حزين جداً. أنا أيضاً حزين/ة.','يمكنك أن تسألني أي شيء. أنا هنا.','هيا نُشعل شمعة / نرسم رسمة لمن أُصيب.'],
+     dont:['لا تصفوا التفاصيل — "أُصيب" يكفي','لا تقولوا "هو في الجنة" إن لم تكن لغة العائلة','لا تخفوا أن أحداً أُصيب — سيشعرون بالكذب'],
+     tip:'الأطفال في هذه السن يستطيعون فهم "أُصيب" و"أنا حزين". لا يحتاجون تفاصيل. يحتاجون إذناً للشعور: "أنا أيضاً حزين" — هذا يعطي شرعية.',
+     anchor:'تحدث أشياء حزينة. ونشعر بها معاً. هذا طبيعي أن نبكي.'}
+  ],
+  tween:[
+    {icon:'😨',q:'أخشى أن يحدث لنا شيء',sub:'خوف الموت المحدد — مع وعي بالواقع',
+     say:['أسمعك. هذا خوف حقيقي ومفهوم.','أنا أيضاً أشعر هكذا أحياناً. هذا لا يعني أنه سيحدث.','هذا ما يمكننا فعله — ونفعله.','ما الذي سيساعدك الآن؟ أن نكون معاً؟ نتحدث؟ الصمت؟'],
+     dont:['لا تستهينوا — "لا سبب للخوف" يُخل بالثقة','لا تقولوا "أعدك بأن كل شيء سيكون بخير"','لا تتحدثوا بذعر — يقرأونكم'],
+     tip:'في سن ١٠-١٣ يفهمون أن الجد/الجدة ليسا كل القدرة. هذه فرصة: "أنا أيضاً أخاف أحياناً. لكن الخوف لا يعني أنه سيحدث."',
+     anchor:'خوفك يقول أنك تهتم. هذا شيء جيد. وأنا هنا — نخاف معاً، ونهدأ معاً.'},
+    {icon:'📱',q:'رأيت فيديو مخيفاً / سمعت أن...',sub:'التعرض لمعلومات صادمة عبر الشبكات',
+     say:['ماذا رأيت؟ أخبرني. أنا أستمع.','هناك أشياء يصعب رؤيتها. كيف شعرت؟','ليس كل ما نراه على الإنترنت يحكي القصة كاملة.','كيف تشعر الآن؟'],
+     dont:['لا تقولوا "لماذا رأيت ذلك؟!" — سيشعرون بالذنب','لا تسارعوا لأخذ الهاتف — سيُغلقون على أنفسهم','لا تتجاهلوا — "هذا مجرد فيديو" يُلغي التجربة'],
+     tip:'أولاً — استمعوا. ثم — ساعدوا على التصنيف: "ما الذي في الفيديو كان حقيقياً؟" وأخيراً: "كيف تشعر الآن؟"',
+     anchor:'أنا سعيد/ة أنك أخبرتني. من الصعب رؤية أشياء كهذه وحيداً. الآن أنت لست وحدك في هذا.'},
+    {icon:'😡',q:'لماذا لا يفعل أحد شيئاً؟!',sub:'غضب، إحباط، عجز',
+     say:['أفهم الغضب. هذا محبط.','هناك أشخاص كثيرون يفعلون — أطباء، جنود، متطوعون.','غضبك يقول أنك تهتم. هذا مهم.','هيا نفكر في ما يمكننا نحن فعله.'],
+     dont:['لا تقولوا "لا تغضب" — الغضب مشروع','لا تشرحوا السياسة — يريدون احتواءً','لا تُقللوا — "هناك ما هو أسوأ" لا يساعد'],
+     tip:'الغضب هو غلاف العجز. أعطوا للغضب مساحة ثم: "هيا نفعل شيئاً صغيراً لنشعر أننا لسنا عاجزين."',
+     anchor:'غضبك مهم. أسمعه. ونحن معاً — حتى في الغضب.'}
+  ],
+  teen:[
+    {icon:'🌍',q:'ما الفائدة؟ لماذا علينا الاستمرار؟',sub:'أزمة معنى — سؤال حقيقي',
+     say:['هذا سؤال كبير. يسعدني أنك تسألني إياه.','أنا أيضاً طرحت على نفسي أسئلة كهذه.','الفائدة — هي في اللحظات الصغيرة. كهذه المحادثة، الآن.','لا أستطيع إعطاءك "الفائدة". لكنني أستطيع أن أكون هنا.'],
+     dont:['لا تقولوا "لا تتكلم هكذا" — هذا يُغلقهم','لا تخافوا من السؤال — إنه فلسفي','لا تترددوا في السؤال: "هل تشعر بخطر حقيقي؟"'],
+     tip:'أسئلة "ما الفائدة" في هذه السن هي في الغالب تعامل فلسفي. لكن إن شعرتم بمعاناة حقيقية — اسألوا مباشرة وتوجهوا للمساعدة.',
+     anchor:'لا أعرف كل الإجابات. لكن أعرف شيئاً واحداً — أنني سعيد/ة أنك هنا.'},
+    {icon:'🤬',q:'أنتم لا تفهمون شيئاً! / اتركوني!',sub:'الرفض والعزلة',
+     say:['أنا هنا. حتى لو لا تريد التحدث الآن.','سأترك الباب مفتوحاً. دائماً.','أنا لا أفهم كل شيء. لكنني أريد الاستماع.','حسناً. أعطيك مساحة. أنا هنا حين تريد.'],
+     dont:['لا تُصابوا بجرح — هذا ليس رفضاً شخصياً','لا تُصروا — "يجب أن تتحدث" يزيد المقاومة','لا تمضوا مُهانين — يحتاجون معرفة أنكم تبقون'],
+     tip:'المراهق الذي يرفض — مفرط في المشاعر. وجودكم الهادئ هو الأداة الأقوى. أحياناً الجلوس في نفس الغرفة بصمت — هذا هو الجسر.',
+     anchor:'أنا هنا. لن أذهب. حتى حين تغضب. خاصةً حين تغضب.'},
+    {icon:'📰',q:'هل نحن على الحق؟ / لماذا العالم يصمت؟',sub:'أسئلة قيمية وسياسية',
+     say:['هذه أسئلة مهمة. يسعدني أنك تفكر فيها.','يمكنني أن أخبرك برأيي — وأنت لست ملزماً بالاتفاق.','العالم معقد. أشخاص أذكياء يفكرون بشكل مختلف. وهذا طبيعي.','ما رأيك أنت؟ أريد الاستماع.'],
+     dont:['لا تفرضوا رأيكم — يبنون هويتهم','لا تتحدثوا بـ"كل العالم ضدنا" — يُكبّر القلق','لا تُقللوا: "أنت صغير جداً لتفهم"'],
+     tip:'مراهق يحاول فهم "من على حق" — يحاول بناء هوية أخلاقية. الأقوى: "أنا فخور/ة بك لأنك تسأل." محادثة — لا محاضرة.',
+     anchor:'لست متأكداً/ة إن كان هناك "حق" بسيط. لكنني متأكد/ة أن التفكير والسؤال والشعور — هذا بالضبط ما يجب فعله.'}
+  ]
+};
+
+var IDK=[
+  {title:'❓ "لا أعرف" + ثقة',text:'لا تحتاجون معرفة كل شيء. الحفيد يبحث عن استقرار — لا معرفة.',scripts:['لا أعرف ما سيكون غداً. وأعرف أنني هنا الآن.','ليس لديّ كل الإجابات. وعندي أنت — وعندك أنا.','لا أعرف. وفي هذا العالم، "لا أعرف" — ليس ضعفاً. إنه صدق.']},
+  {title:'⏳ "لا أعرف متى" + مرساة في الحاضر',text:'حين يكون السؤال "كم من الوقت بعد؟" — انتقلوا من "متى" إلى "الآن".',scripts:['لا أعرف كم بعد. وأعرف أنه الآن — نحن معاً.','بدلاً من انتظار "متى" — هيا نفعل شيئاً جميلاً الآن.','لا أحد يعرف متى. وكل يوم يمر — نكون يوماً أقرب.']},
+  {title:'💔 "لا أعرف لماذا" + احتواء',text:'حين يكون السؤال "لماذا؟" — لا حاجة لسبب. تحتاجون احتواءً.',scripts:['لا أعرف لماذا. وأنا آسف/ة لأن الأمر كذلك.','أحياناً لا جواب لـ"لماذا". ويمكن الجلوس مع "لا أعرف" معاً.','لا أعرف لماذا. وأعرف أننا معاً — وأن معاً أسهل.']},
+  {title:'🛡️ "لا أعرف إن كان سيكون بخير" + صدق',text:'الحفيد يشعر بالكذب. كونوا صادقين — ودافئين.',scripts:['لا أستطيع ضمان أن كل شيء سيكون بخير. وأستطيع ضمان أنك لن تكون وحدك.','لا أعرف إن كان سيكون بخير. أعرف أن هناك أشخاصاً طيبين كثيرين يفعلون كل شيء.','ليس لديّ ضمان. لديّ عناق، وأذنان، ومحبة.']}
+];
+
+var DOS=['🟢 خذوا نَفَساً قبل الإجابة','🟢 سمّوا المشاعر: "أرى أنك خائف"','🟢 كونوا صادقين: "لا أعرف" أفضل من الكذب','🟢 ادعوا الأسئلة: "يمكنك سؤالي عن أي شيء"','🟢 استخدموا اللمس: يد، عناق، تدليك','🟢 كرروا: "أنا هنا. نحن معاً."','🟢 انتبهوا لجسدكم — يشعرون به','🟢 أعطوا الحفيد خياراً: "ماذا تريد؟" — هذه سيطرة'];
+var DONTS=['🔴 لا "كل شيء بخير" حين يبدو أنه ليس كذلك','🔴 لا "لا تبكِ" — البكاء تعامل صحي','🔴 لا "أنت كبير/ة" — الخوف في كل سن','🔴 لا "عندنا كان أصعب"','🔴 لا تفاصيل مخيفة — "أُصيب" يكفي','🔴 لا وعود خارج نطاق سيطرتكم','🔴 لا تليفزيون/راديو قرب الأطفال','🔴 لا إجبار على الحديث — "أنا هنا حين تريد"'];
+
+(function(){renderQs();renderIDK();renderTips();})();
+
+function setAge(a,btn){age=a;document.querySelectorAll('.age-btn').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');renderQs();}
+
+function renderQs(){
+  var qs=QS[age]||[];
+  var html='<div class="q-section-title">💬 أسئلة يطرحها الأحفاد</div>';
+  qs.forEach(function(q,i){
+    html+='<div class="q-card" id="qc'+i+'" onclick="toggleQ('+i+')">'
+      +'<div class="q-head"><div class="q-icon">'+q.icon+'</div>'
+      +'<div class="q-info"><div class="q-question">'+q.q+'</div><div class="q-sub">'+q.sub+'</div></div>'
+      +'<div class="q-arrow">&#9664;</div></div>'
+      +'<div class="q-body">'
+      +'<div class="script-box box-say"><h4>✅ ماذا يمكن قوله</h4><ul>';
+    q.say.forEach(function(s){html+='<li><span class="li-i">💬</span><span>'+s+'</span></li>';});
+    html+='</ul></div><div class="speech">'+q.anchor+'</div>'
+      +'<div class="script-box box-dont"><h4>🚫 ما يُفضّل عدم قوله</h4><ul>';
+    q.dont.forEach(function(d){html+='<li><span class="li-i">⚠️</span><span>'+d+'</span></li>';});
+    html+='</ul></div>'
+      +'<div class="script-box box-tip"><h4>💡 ما يكمن وراء السؤال</h4><p>'+q.tip+'</p></div>'
+      +'</div></div>';
+  });
+  document.getElementById('qSection').innerHTML=html;
+}
+
+function toggleQ(i){
+  var card=document.getElementById('qc'+i);
+  var w=card.classList.contains('open');
+  document.querySelectorAll('.q-card.open').forEach(function(c){c.classList.remove('open');});
+  if(!w){card.classList.add('open');setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'nearest'});},150);}
+}
+
+function renderIDK(){
+  var html='';
+  IDK.forEach(function(item){
+    html+='<div class="idk-card"><h4>'+item.title+'</h4><p>'+item.text+'</p>';
+    item.scripts.forEach(function(s){html+='<div class="idk-speech">'+s+'</div>';});
+    html+='</div>';
+  });
+  document.getElementById('idkArea').innerHTML=html;
+}
+
+function renderTips(){
+  var html='<div class="tip-col">';
+  DOS.forEach(function(d){html+='<div class="tip-item tip-do"><span class="tip-icon">✅</span><span>'+d.substring(2)+'</span></div>';});
+  html+='</div><div class="tip-col">';
+  DONTS.forEach(function(d){html+='<div class="tip-item tip-no"><span class="tip-icon">🚫</span><span>'+d.substring(2)+'</span></div>';});
+  html+='</div>';
+  document.getElementById('tipsArea').innerHTML=html;
+}
+
+function shareApp(){
+  var t='🌉 جسر الأجيال — كيف نتحدث مع الحفيد عن الصعب\n\nنصوص حسب العمر: ٣-٥، ٦-٩، ١٠-١٣، ١٤-١٨\nأسئلة مخيفة + إجابات مريحة\nكيف نقول "لا أعرف" ونبقى مرساة\n\nITC — الائتلاف الإسرائيلي للصدمات النفسية';
+  if(navigator.share) navigator.share({title:'جسر الأجيال',text:t}).catch(function(){});
+  else toast('تم النسخ!');
+}
+
+function saveToPhone(){
+  var t='🌉 جسر الأجيال\n\n';
+  ['toddler','child','tween','teen'].forEach(function(a){
+    var n={toddler:'👶 ٣-٥',child:'🧒 ٦-٩',tween:'🧑 ١٠-١٣',teen:'🧑‍🦱 ١٤-١٨'};
+    t+=n[a]+':\n';
+    (QS[a]||[]).forEach(function(q){t+=q.icon+' '+q.q+'\n  ✅ '+q.say[0]+'\n  💬 '+q.anchor+'\n\n';});
+  });
+  t+='🤷 "لا أعرف":\n';
+  IDK.forEach(function(i){t+=i.scripts[0]+'\n';});
+  t+='\nالائتلاف الإسرائيلي للصدمات النفسية | *5486';
+  if(navigator.share) navigator.share({title:'جسر الأجيال',text:t}).catch(function(){dl(t);});
+  else dl(t);
+}
+
+function dl(t){
+  var b=new Blob(['\uFEFF'+t],{type:'text/plain;charset=utf-8'});
+  var u=URL.createObjectURL(b);
+  var a=document.createElement('a');
+  a.href=u;a.download='\u062C\u0633\u0631_\u0627\u0644\u0623\u062C\u064A\u0627\u0644.txt';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+  toast('تم الحفظ!');
+}
+
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2400);}
+document.addEventListener('touchstart',function(){},{passive:true});
+(function(){function r(){try{window.parent.postMessage({type:'iframeResize',height:document.body.scrollHeight},'*');}catch(e){}}r();setInterval(r,2000);})();
+</script>
+</body>
+</html>
